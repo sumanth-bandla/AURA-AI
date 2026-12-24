@@ -1,49 +1,82 @@
-# AURA AI
+<div align="center">
 
-A personal intelligence workspace built with React, TypeScript, and Vite. The interface uses a calm dark palette with warm gold accents and adapts to desktop and mobile screens.
+# ✦ AURA AI — Personal Intelligence Workspace
 
-## Start the app
+**THINK · ANALYZE · ACHIEVE**
 
-1. Install Node.js 20 or newer and Python 3.10 or newer.
-2. Run `npm install` in this folder.
-3. Copy `backend/.env.example` to `backend/.env` and add the credentials described below.
-4. Install backend dependencies with `python -m pip install -r backend/requirements.txt`.
-5. Start the backend in one terminal with `npm run api`.
-6. Start the frontend in another terminal with `npm run dev`, then open Vite’s local URL.
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20DB-3FCF8E?style=for-the-badge&logo=supabase&logoColor=black)](https://supabase.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-Deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
-## API credentials
+*A calm, dark-and-gold personal intelligence command center for AI chat, web research, document analysis, task planning, and long-term memory.*
 
-- `GROQ_API_KEY` enables AI chat, web research, document analysis, and code help through Groq's Responses API.
-- `AI_MODEL` selects a model available to your Groq account. The example uses `openai/gpt-oss-20b`; Groq's Responses API currently supports browser search on GPT-OSS 20B and 120B.
-- `AI_PROVIDER` and `AI_BASE_URL` select the provider and compatible Responses API endpoint. Set these to `openai` and OpenAI's endpoint if switching to an OpenAI key.
-- `HINDSIGHT_API_KEY` connects recall and retain to the `AURA-AI` bank.
-- `HINDSIGHT_BASE_URL` and `HINDSIGHT_BANK_ID` can be changed for another Hindsight deployment or bank.
+[🔗 GitHub Repository](https://github.com/sumanth-bandla/AURA-AI) · [🗄️ Supabase Project](https://supabase.com/dashboard/project/kzgncofphwygjoqooqlb) · [🚀 Deploy on Vercel](https://vercel.com/new)
 
-Keep keys in `backend/.env`. It is excluded from Git. Never put provider keys in frontend files or `VITE_` variables.
+</div>
 
-## What works
+---
 
-- **Chat:** Groq Responses API, local browser chat history, optional per-turn save to Hindsight, browser speech input and spoken replies.
-- **Memories:** Search and save memories to the configured Hindsight bank.
-- **Research:** Groq browser search with returned source links.
-- **Files:** Analyze PDF, text, Markdown, JSON, CSV, DOCX, and XLSX files up to 8 MB. File contents are sent to the configured AI provider for that request and are not saved by AURA.
-- **Code assistant:** Explain, review, and debug pasted code snippets with Groq.
-- **Tasks & notes:** Add, complete, and delete tasks; create and delete notes. These stay in local browser storage on this device.
-- **Activity:** Workspace counts and task progress based on local browser data.
-- **Search:** Find matching tasks, notes, and chat messages stored in this browser.
-- **Settings:** Shows whether backend API keys are configured and links to the Hindsight bank.
+## 🏗️ Architecture & Data Flow
 
-Chat history, tasks, and notes stay in browser storage. The app does not yet include account login, cloud sync, or server-side conversation storage. API-backed features need the relevant credentials and the backend running.
+```mermaid
+flowchart LR
+    U["👤 User (Browser)"] -->|"Sign In / OAuth / Guest"| AUTH["🔐 Supabase Auth\n(Email, Google, GitHub, Facebook)"]
+    U -->|"UI & Local State"| FE["⚡ React + Vite Frontend\n(Dashboard, Chat, Tasks, Settings)"]
+    FE -->|"REST / Auth Session"| SB["🗄️ Supabase Postgres\n(Profiles, Tasks, Notes + RLS)"]
+    FE -->|"POST /api/chat/stream\nPOST /api/memories/*"| API["🐍 FastAPI Backend\n(Uvicorn :8000)"]
+    API -->|"LLM Inference"| LLM["🤖 Groq / OpenAI"]
+    API -->|"Recall & Retain"| MEM["🧠 Hindsight Memory Bank\n(AURA-AI)"]
+```
 
-## Build
+---
 
-Run `npm run build` to type-check the frontend and create a production bundle in `dist/`.
+## ✨ Key Features
 
-## Stack
+| Module | Icon | Description |
+| :--- | :---: | :--- |
+| **Command Dashboard** | 📊 | Real-time KPIs (`CHAT TURNS`, `TASK PROGRESS`, `TASKS DONE`, `YOUR NOTES`), **Activity overview** ring, and **AURA ASSISTANT** quick prompt. |
+| **AI Chat** | 💬 | Streaming AI responses (`/api/chat/stream`), voice input, text-to-speech, and optional memory saving. |
+| **Authentication** | 🔐 | Supabase Auth with **Email/Password**, **Google**, **GitHub**, **Facebook** OAuth, and **Guest (Local Demo)** mode. |
+| **Tasks & Notes** | ✅ | Task checklist, note-taking, and interactive **Notifications** bell dropdown in the topbar. |
+| **Memories** | 🧠 | Long-term context recall and retention powered by **Hindsight**. |
+| **Research, Files & Code** | 🧭 | Dedicated workspaces for web research, document Q&A, and code assistance. |
+| **Settings** | ⚙️ | **Personal information** editor, **Account** status & sign-out, and **Connected services** health check. |
 
-- React + TypeScript + Vite
-- FastAPI + HTTPX backend
-- Hindsight memory API
-- Groq Responses API and browser search
-- pypdf, python-docx, and openpyxl document extraction
-- Lucide icons and responsive custom CSS
+---
+
+## 🧰 Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite, Lucide Icons, Recharts
+- **Authentication & Database:** `@supabase/supabase-js` (Supabase Auth + Postgres with RLS)
+- **Backend API:** Python, FastAPI, Uvicorn
+- **Hosting:** Vercel (Frontend) & GitHub (`sumanth-bandla/AURA-AI`)
+
+---
+
+## 🚀 Quick Start
+
+### 1. Frontend Setup
+```bash
+npm install
+cp .env.example .env
+# Add your VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to .env
+npm run dev
+```
+
+### 2. Backend API Setup
+```bash
+pip install -r backend/requirements.txt
+npm run api
+```
+
+---
+
+## 🌐 Environment Variables
+
+| Variable | Scope | Purpose |
+| :--- | :--- | :--- |
+| `VITE_SUPABASE_URL` | Frontend | Supabase Project URL |
+| `VITE_SUPABASE_ANON_KEY` | Frontend | Supabase Publishable (`anon`) Key |
